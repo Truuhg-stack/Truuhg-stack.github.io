@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+   <meta charset="UTF=8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <style>
+    *{
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+    }
+    html, body {
+     width: 100%;
+     height: 100%;
+     background: #000;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     overflow: hidden;
+    }
+    video {
+     width: 100%;
+     height: 100%;
+     max-width: 100vw;
+     max-height: 100vh; 
+     object-fit: contain;
+     background: #000;
+    }
+ </style>
+</head>
+<body>
+  <video id="vid" playsinline preload="auto" muted src="video.mp4"></video>
+
+  <script>
+    const vid=document.getElementById('vid');
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+       vid.play().catch(() => { 
+        vid.controls= true;
+     });
+   }, 1000);
+ });
+
+function unmuteOnInteraction() {
+   vid.muted = false;
+   vid.controls = true;
+   vid.play().catch(() => {});
+   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => {
+     window.removeEventListener(ev, unmuteOnInteraction);
+   });
+ }
+
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => {
+  window.addEventListener(ev, unmuteOnInteraction, { once: true });
+});
+ </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
